@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------
+   FinPulse AI — design tokens
+   The product commits to a single light theme (canvas #F7F8FD).
+   Chart roles are declared here so every visualization is written
+   against roles, never raw hex.
+   ------------------------------------------------------------------ */
+:root {
+  color-scheme: light;
+
+  /* surfaces */
+  --surface-1: #ffffff;
+  --surface-page: #f7f8fd;
+
+  /* ink */
+  --text-primary: #0b0b14;
+  --text-secondary: #5b5b72;
+  --text-muted: #8c8ca6;
+
+  /* chart chrome */
+  --grid: #ececf6;
+  --axis: #d8d8e8;
+
+  /* categorical series — fixed order, never cycled.
+     Validated on surface #FFFFFF: worst adjacent CVD ΔE 10.7,
+     worst adjacent normal-vision ΔE 20.8. Slots 5 and 7 sit below
+     3:1 contrast, so every chart ships a legend + tooltip + table view. */
+  --series-1: #6c3ef4; /* purple  — primary / revenue */
+  --series-2: #0d9488; /* teal    — secondary / expenses */
+  --series-3: #eb6834; /* orange  */
+  --series-4: #2a78d6; /* blue    */
+  --series-5: #e87ba4; /* magenta */
+  --series-6: #008300; /* green   */
+  --series-7: #eda100; /* yellow  */
+  --series-8: #e34948; /* red     */
+
+  /* status — reserved, never reused as a series */
+  --status-good: #0ca30c;
+  --status-warning: #fab219;
+  --status-serious: #ec835a;
+  --status-critical: #d03b3b;
+  --success-text: #006300;
+}
+
+* {
+  border-color: theme('colors.line.DEFAULT');
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  @apply bg-canvas font-sans text-ink antialiased;
+  font-synthesis-weight: none;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(124, 77, 255, 0.18);
+}
+
+/* Scrollbars ------------------------------------------------------- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #d5d5e6 transparent;
+}
+*::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: #d5d5e6;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: #b9b9d2;
+  background-clip: content-box;
+}
+
+/* Focus ring ------------------------------------------------------- */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid theme('colors.brand.500');
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+@layer components {
+  /* Glass card — the core surface of the design system */
+  .glass {
+    @apply rounded-3xl border border-white/70 bg-white/75 shadow-card backdrop-blur-xl;
+  }
+  .glass-flat {
+    @apply rounded-3xl border border-line bg-white shadow-card;
+  }
+  .hairline {
+    @apply border-b border-line-soft;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  .grid-fade {
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 100%);
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 100%);
+  }
+  .edge-fade-r {
+    -webkit-mask-image: linear-gradient(to right, #000 78%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 78%, transparent 100%);
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Recharts overrides — keep chrome recessive ------------------------ */
+.recharts-cartesian-axis-tick text {
+  fill: var(--text-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.recharts-surface:focus,
+.recharts-wrapper:focus {
+  outline: none;
+}
+.recharts-tooltip-wrapper {
+  outline: none !important;
+  z-index: 30;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
